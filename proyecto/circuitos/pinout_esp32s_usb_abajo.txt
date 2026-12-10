@@ -1,0 +1,41 @@
+PANZA ABAJO - USB C PARA ABAJO
+
+        ==============================================================
+                    ESP32-S V1.1 (38 PINES) - VISTA TRASERA
+            (Orientación: USB-C abajo mirando hacia abajo,
+             Placa dada vuelta / "Panza abajo" / Cara de soldaduras)
+        ==============================================================
+
+                ┌─────────────────────────────────────────────┐
+                │            ░░░░░░░░░░░░░░░░░░░░             │
+                │            ░░   ANTENA PCB   ░░             │
+                │            ░░ (PARTE SUPER.) ░░             │
+                │                                             │
+[ LADO IZQUIERDO ]                                       [ LADO DERECHO ]
+(De arriba a abajo)                                     (De arriba a abajo)
+
+Alimentación  [ 3V3 ] ──● 01                       01 ●── [ GND ]  Tierra
+Reset         [ EN  ] ──● 02                       02 ●── [ P23 ]  GPIO 23
+GPIO 36       [ SVP ] ──● 03                       03 ●── [ P22 ]  I2C SCL
+GPIO 39       [ 5VN ] ──● 04                       04 ●── [ TX  ]  UART TX0
+GPIO 34       [ P34 ] ──● 05                       05 ●── [ RX  ]  UART RX0
+GPIO 35       [ P35 ] ──● 06                       06 ●── [ P21 ]  I2C SDA
+GPIO 32       [ P32 ] ──● 07                       07 ●── [ GND ]  Tierra
+GPIO 33       [ P33 ] ──● 08                       08 ●── [ P19 ]  GPIO 19
+GPIO 25       [ P25 ] ──● 09                       09 ●── [ P18 ]  GPIO 18
+GPIO 26(3.3v) [ P26 ] ──● 10                       10 ●── [ P5  ]  GPIO 5
+GPIO 27       [ P27 ] ──● 11                       11 ●── [ P17 ]  GPIO 17
+GPIO 14       [ P14 ] ──● 12                       12 ●── [ P16 ]  GPIO 16
+GPIO 12       [ P12 ] ──● 13                       13 ●── [ P4  ]  GPIO 4
+Tierra        [ GND ] ──● 14                       14 ●── [ P0  ]  GPIO 0
+GPIO 13       [ P13 ] ──● 15                       15 ●── [ P2  ]  GPIO 2
+Flash SPI     [ SD2 ] ──● 16                       16 ●── [ P15 ]  GPIO 15
+Flash SPI     [ SD3 ] ──● 17                       17 ●── [ SD1 ]  Flash SPI
+CMD Flash [GND falso] ──● 18                       18 ●── [ SDD ]  Flash SPI
+Alimentación  [ 5V  ] ──● 19                       19 ●── [ CLK ]  Flash SPI
+                │                                             │
+                │              [ DORSO DE PCB ]               │
+                │                                             │
+                └───────────┬─────────────────────┬───────────┘
+                            │    PUERTO  USB-C    │
+                            └─────────────────────┘
