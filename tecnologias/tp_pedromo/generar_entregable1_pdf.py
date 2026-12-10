@@ -336,5 +336,5 @@ def build_pdf(filename):
     print(f"[OK] PDF generado exitosamente en: {filename}")
 
 if __name__ == "__main__":
-    output_pdf = os.path.join(r"D:\Usuario\Desktop\cogollera-firmware\tp_pedromo", "Entregable_1_Propuesta_Inicial.pdf")
+    output_pdf = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Entregable_1_Propuesta_Inicial.pdf")
     build_pdf(output_pdf)

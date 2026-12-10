@@ -5,32 +5,49 @@ Guía explicativa en español sobre la estructura del proyecto, las carpetas y e
 ---
 
 ## 1. Aclaración sobre los README en inglés existentes
-Al inicializar un proyecto con **PlatformIO**, se generan automáticamente tres archivos `README` en inglés como guía técnica predeterminada:
-- `include/README`: Explica cómo organizar archivos de cabecera (`.h`).
-- `lib/README`: Explica cómo crear librerías propias o módulos privados.
-- `test/README`: Explica cómo ejecutar pruebas unitarias.
+Al inicializar un proyecto con **PlatformIO**, se generan automáticamente tres archivos `README` en inglés como guía técnica predeterminada dentro de `proyecto/`:
+- `proyecto/include/README`: Explica cómo organizar archivos de cabecera (`.h`).
+- `proyecto/lib/README`: Explica cómo crear librerías propias o módulos privados.
+- `proyecto/test/README`: Explica cómo ejecutar pruebas unitarias.
 
 Este documento (`README.md`) resume y reemplaza la necesidad de consultar esos archivos en inglés.
 
 ---
 
-## 2. Estructura de Carpetas del Proyecto
+## 2. Estructura de Carpetas del Repositorio
+
+El repositorio está dividido en dos carpetas principales: **`proyecto/`** (firmware y recursos del proyecto Cogollera) y **`tecnologias/`** (material y trabajos prácticos de la materia *Tecnologías para la Automatización*).
+
+### A. Proyecto Cogollera (`proyecto/`)
 
 | Carpeta / Archivo | ¿Para qué sirve? |
 | :--- | :--- |
-| **`src/`** | Carpeta principal de código fuente. Aquí se encuentra el archivo de entrada [`src/main.cpp`](file:///d:/Usuario/Desktop/cogollera-firmware/src/main.cpp). |
-| **`practica-1-esp32/`** | Resolución de la Guía Práctica 1 (UTN ISI): Entradas Analógicas, Steinhart-Hart NTC, PWM, Interrupciones externas, DHT22 y Ultrasonido HC-SR04. |
-| **`practica-2-esp32/`** | Resolución de la Guía Práctica 2 (UTN ISI): Actuadores de Potencia (Relé), Servomotores, Motores Paso a Paso (Driver A4988) y Control PID Discreto (POO y Anti-Windup). |
-| **`tp_pedromo/`** | **Trabajo Práctico Especial de Cátedra (Prof. Perdomo):** Clasificador Automático de Huevos en 3 Carriles con Stepper (A4988), Servomotor, HC-SR04, Relé Ovoscopio, DHT22, PID discreto por PWM y E-Stop por ISR. Incluye `diagram.json` listo para Wokwi. |
-| **`catedra/`** | Resolución de los ejercicios iniciales de la cátedra (Blink, Pull-Up/Down, Antirrebote, Cochera con `millis()`, Wokwi). |
-| **`circuitos/`** | Diagramas esquemáticos y guías paso a paso de conexión en protoboard (`.txt`). |
-| **`ejemplos/`** | Ejemplos independientes y modulares de prueba (LEDs, Wi-Fi, BLE, Supabase, Infrarrojos). |
-| **`include/`** | Para archivos de cabecera C/C++ (`.h`). Sirve para compartir declaraciones de funciones, estructuras o constantes entre varios archivos sin duplicar código. |
-| **`lib/`** | Para librerías locales y módulos propios del proyecto. Si creas un módulo específico (por ejemplo, control de sensores o reles), se coloca aquí en su propia subcarpeta. |
-| **`test/`** | Para tests unitarios automatizados que verifican el funcionamiento del código en el microcontrolador. |
-| **`platformio.ini`** | Archivo de configuración central del proyecto. Especifica la placa (`esp32dev`), la plataforma (`espressif32`) y el framework (`arduino`). |
-| **`.pio/`** | Carpeta generada automáticamente durante la compilación. Guarda los archivos binarios intermedios (`.o`), librerías compiladas y el firmware final (`firmware.bin`). Está excluida en [`.gitignore`](file:///d:/Usuario/Desktop/proyecto-cogollera/.gitignore). |
-| **`GEMINI.md`** y **`.agents/`** | Reglas del proyecto para el asistente de IA (convención de commits en imperativo y en español simple). |
+| **`proyecto/src/`** | Carpeta principal de código fuente. Aquí se encuentra el archivo de entrada [`proyecto/src/main.cpp`](./proyecto/src/main.cpp). |
+| **`proyecto/circuitos/`** | Diagramas esquemáticos y guías paso a paso de conexión en protoboard (`.txt`). |
+| **`proyecto/ejemplos/`** | Ejemplos independientes y modulares de prueba (LEDs, Wi-Fi, BLE, Supabase, Infrarrojos). |
+| **`proyecto/include/`** | Para archivos de cabecera C/C++ (`.h`). Sirve para compartir declaraciones de funciones, estructuras o constantes entre varios archivos sin duplicar código. |
+| **`proyecto/lib/`** | Para librerías locales y módulos propios del proyecto. Si creas un módulo específico (por ejemplo, control de sensores o reles), se coloca aquí en su propia subcarpeta. |
+| **`proyecto/test/`** | Para tests unitarios automatizados que verifican el funcionamiento del código en el microcontrolador. |
+| **`proyecto/platformio.ini`** | Archivo de configuración central de PlatformIO. Especifica la placa (`esp32dev`), la plataforma (`espressif32`) y el framework (`arduino`). |
+| **`proyecto/driver-cp210x/`** e **`instalar_driver.bat`** | Controlador USB CP210x para Windows y script de instalación rápida para conectar el ESP32. |
+| **`proyecto/caracteristicas_esp32.txt`** y **`comandos.txt`** | Guía rápida de hardware del ESP32 y comandos útiles de PlatformIO. |
+| **`proyecto/.pio/`** | Carpeta generada automáticamente durante la compilación. Guarda los archivos binarios intermedios (`.o`), librerías compiladas y el firmware final (`firmware.bin`). Está excluida en [`.gitignore`](./.gitignore). |
+
+### B. Materia Tecnologías para la Automatización (`tecnologias/`)
+
+| Carpeta | ¿Para qué sirve? |
+| :--- | :--- |
+| **`tecnologias/catedra/`** | Resolución de los ejercicios iniciales de la cátedra (Blink, Pull-Up/Down, Antirrebote, Cochera con `millis()`, Wokwi). |
+| **`tecnologias/practica-1-esp32/`** | Resolución de la Guía Práctica 1 (UTN ISI): Entradas Analógicas, Steinhart-Hart NTC, PWM, Interrupciones externas, DHT22 y Ultrasonido HC-SR04. |
+| **`tecnologias/practica-2-esp32/`** | Resolución de la Guía Práctica 2 (UTN ISI): Actuadores de Potencia (Relé), Servomotores, Motores Paso a Paso (Driver A4988) y Control PID Discreto (POO y Anti-Windup). |
+| **`tecnologias/tp_pedromo/`** | **Trabajo Práctico Especial de Cátedra (Prof. Perdomo):** Clasificador Automático de Huevos en 3 Carriles con Stepper (A4988), Servomotor, HC-SR04, pantalla LCD I2C y E-Stop por ISR. Incluye `diagram.json` listo para Wokwi y el Entregable 1 en PDF. |
+
+### C. Configuración del Repositorio (raíz)
+
+| Archivo / Carpeta | ¿Para qué sirve? |
+| :--- | :--- |
+| **`GEMINI.md`** y **`.agents/`** | Reglas del repositorio para el asistente de IA (convención de commits en imperativo y en español simple). |
+| **`.gitignore`** | Exclusiones de Git (`.pio/`, `.vscode/`, `*.bak`). |
 
 ---
 
@@ -72,8 +89,11 @@ Los paquetes se descargan y almacenan a nivel de usuario en tu disco local en:
 
 ## 4. Comandos Básicos de Uso
 
+Ejecutalos desde la carpeta `proyecto/` (o pasando `-d proyecto`):
+
 - **Compilar el proyecto:**
   ```powershell
+  cd proyecto
   pio run
   ```
 - **Compilar y subir al ESP32 (con el cable USB conectado):**
@@ -87,7 +107,7 @@ Los paquetes se descargan y almacenan a nivel de usuario en tu disco local en:
 
 ---
 
-## 5. Ejemplos Modulares (`ejemplos/`)
+## 5. Ejemplos Modulares (`proyecto/ejemplos/`)
 
 El proyecto cuenta con ejemplos de prueba independientes y listos para usar:
 0. `000-test-pines-salidas.cpp`: Test de diagnóstico general (árbol de navidad) para medir con multímetro o LED cada salida digital segura de la placa.
@@ -107,4 +127,4 @@ El ESP32 utiliza por defecto la librería Bluetooth clásica de Espressif (*Blue
 Para solucionarlo, en `05-ble-control-nrfconnect.cpp` y en el firmware principal se implementó **`NimBLE-Arduino`** (`#include <NimBLEDevice.h>`), una arquitectura Bluetooth ultraligera:
 - **Consumo de RAM:** Apenas ~20 KB (ahorra más de 85 KB de RAM).
 - **Compatibilidad:** Permite que el cifrado TLS/HTTPS conviva con conexiones activas de Bluetooth sin saturar el microcontrolador.
-- **Partición:** Se configuró `board_build.partitions = huge_app.csv` en `platformio.ini` para disponer de 3.1 MB de almacenamiento Flash.
+- **Partición:** Se configuró `board_build.partitions = huge_app.csv` en `proyecto/platformio.ini` para disponer de 3.1 MB de almacenamiento Flash.
